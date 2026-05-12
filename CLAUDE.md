@@ -123,6 +123,8 @@ d. **Lint & type-check before done** — Run `pnpm lint` and `pnpm type-check` (
 
 **`reservations_user_book_pending_uidx`** — partial unique index on `reservations ("userId", "bookId") WHERE status = 'PENDING'`. Prevents a user from holding more than one active reservation per book. Added manually to `prisma/migrations/20260512071641_init/migration.sql` because Prisma's schema DSL cannot express `WHERE` clauses on indexes. `prisma migrate dev` will warn about drift on future schema changes; this is expected and safe to ignore. `prisma migrate deploy` (used in CI/production) is unaffected.
 
+**`books.search_vector` + `books_search_vector_trigger`** — tsvector column and BEFORE INSERT/UPDATE trigger on `books`, added in `prisma/migrations/20260512080000_add_books_fts/migration.sql`. `array_to_string` is `STABLE` (not `IMMUTABLE`) in PostgreSQL so a `GENERATED ALWAYS AS STORED` column is not possible; a trigger is the standard workaround. Prisma is unaware of this column — do not add it to `schema.prisma`. The trigger updates `search_vector` automatically on every write; the seeded rows are backfilled by the migration. `prisma migrate dev` will warn about drift; safe to ignore.
+
 ---
 
 ## Current Status
@@ -130,4 +132,5 @@ d. **Lint & type-check before done** — Run `pnpm lint` and `pnpm type-check` (
 **Task 1 — ✅ complete**
 **Task 2 — ✅ complete**
 **Task 3 — ✅ complete**
-**Task 4 — not started**
+**Task 4 — ✅ complete** (Catalog API)
+**Task 5 — next** (Loans, Reservations, Fines)
