@@ -146,7 +146,7 @@ describe('GET /api/books', () => {
     const res = await request(app.getHttpServer()).get('/api/books').expect(200);
     expect(res.body).toMatchObject({
       data: expect.any(Array),
-      meta: { total: expect.any(Number), page: 1, limit: 20 },
+      meta: { total: expect.any(Number), page: 1, pageSize: 20 },
     });
   });
 
@@ -182,10 +182,10 @@ describe('GET /api/books', () => {
     expect(res.body.meta.total).toBeGreaterThan(0);
   });
 
-  it('pagination: page=1&limit=1 returns exactly 1 book', async () => {
-    const res = await request(app.getHttpServer()).get('/api/books?page=1&limit=1').expect(200);
+  it('pagination: page=1&pageSize=1 returns exactly 1 book', async () => {
+    const res = await request(app.getHttpServer()).get('/api/books?page=1&pageSize=1').expect(200);
     expect(res.body.data.length).toBe(1);
-    expect(res.body.meta.limit).toBe(1);
+    expect(res.body.meta.pageSize).toBe(1);
   });
 });
 

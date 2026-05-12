@@ -38,8 +38,8 @@ export class BooksService {
   // ── List / search ──────────────────────────────────────────────────────────
 
   async findAll(query: ListBooksQueryDto) {
-    const { q, categoryId, language, available, page = 1, limit = 20 } = query;
-    const skip = (page - 1) * limit;
+    const { q, categoryId, language, available, page = 1, pageSize = 20 } = query;
+    const skip = (page - 1) * pageSize;
 
     const where: Prisma.BookWhereInput = {};
     if (categoryId) where.categoryId = categoryId;
@@ -58,7 +58,7 @@ export class BooksService {
         .join(' & ');
 
       if (!tsQuery) {
-        return this.paginatedFindMany(where, skip, limit);
+        return this.paginatedFindMany(where, skip, pageSize);
       }
 
       type IdRow = { id: string };
@@ -70,7 +70,7 @@ export class BooksService {
         ${available === true ? Prisma.sql`AND "availableCopies" > 0` : Prisma.empty}
         ${available === false ? Prisma.sql`AND "availableCopies" = 0` : Prisma.empty}
         ORDER BY ts_rank(search_vector, plainto_tsquery('simple'::regconfig, ${q.trim()})) DESC
-        LIMIT ${limit} OFFSET ${skip}
+        LIMIT ${pageSize} OFFSET ${skip}
       `;
 
       type CountRow = { count: bigint };
@@ -95,27 +95,27 @@ export class BooksService {
 
       return {
         data: ordered,
-        meta: { total: Number(countRow.count), page, limit },
+        meta: { total: Number(countRow.count), page, pageSize },
       };
     }
 
-    return this.paginatedFindMany(where, skip, limit);
+    return this.paginatedFindMany(where, skip, pageSize);
   }
 
-  private async paginatedFindMany(where: Prisma.BookWhereInput, skip: number, limit: number) {
+  private async paginatedFindMany(where: Prisma.BookWhereInput, skip: number, pageSize: number) {
     const [data, total] = await Promise.all([
       this.prisma.book.findMany({
         where,
         select: BOOK_SELECT,
         orderBy: { createdAt: 'desc' },
         skip,
-        take: limit,
+        take: pageSize,
       }),
       this.prisma.book.count({ where }),
     ]);
 
-    const page = Math.floor(skip / limit) + 1;
-    return { data, meta: { total, page, limit } };
+    const page = Math.floor(skip / pageSize) + 1;
+    return { data, meta: { total, page, pageSize } };
   }
 
   // ── Single book ────────────────────────────────────────────────────────────
