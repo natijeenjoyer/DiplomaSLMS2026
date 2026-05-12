@@ -187,6 +187,30 @@ describe('GET /api/books', () => {
     expect(res.body.data.length).toBe(1);
     expect(res.body.meta.pageSize).toBe(1);
   });
+
+  // ── HTTP-layer DTO validation tests ────────────────────────────────────────
+  // These exercise the URL → query-string → ValidationPipe → DTO pipeline,
+  // not just the service logic. They prove that the @Query() decorator carries
+  // the DTO type and that forbidNonWhitelisted is active end-to-end.
+
+  it('?pageSize=5 is accepted and reflected in meta.pageSize (URL→DTO parsing)', async () => {
+    const res = await request(app.getHttpServer()).get('/api/books?pageSize=5').expect(200);
+    expect(res.body.meta.pageSize).toBe(5);
+    expect(res.body.data.length).toBeLessThanOrEqual(5);
+    expect(res.body.meta).toMatchObject({
+      page: 1,
+      pageSize: 5,
+      total: expect.any(Number),
+      totalPages: expect.any(Number),
+    });
+  });
+
+  it('?notARealParam=x returns 400 (forbidNonWhitelisted is active and DTO type is resolved)', async () => {
+    const res = await request(app.getHttpServer()).get('/api/books?notARealParam=x').expect(400);
+    expect(res.body.message).toEqual(
+      expect.arrayContaining([expect.stringContaining('notARealParam')]),
+    );
+  });
 });
 
 // ─── Books — CRUD ─────────────────────────────────────────────────────────────

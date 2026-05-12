@@ -93,9 +93,10 @@ export class BooksService {
       // Preserve FTS rank order
       const ordered = ids.map((id) => books.find((b) => b.id === id)).filter(Boolean);
 
+      const total = Number(countRow.count);
       return {
         data: ordered,
-        meta: { total: Number(countRow.count), page, pageSize },
+        meta: { total, page, pageSize, totalPages: Math.ceil(total / pageSize) },
       };
     }
 
@@ -115,7 +116,7 @@ export class BooksService {
     ]);
 
     const page = Math.floor(skip / pageSize) + 1;
-    return { data, meta: { total, page, pageSize } };
+    return { data, meta: { total, page, pageSize, totalPages: Math.ceil(total / pageSize) } };
   }
 
   // ── Single book ────────────────────────────────────────────────────────────

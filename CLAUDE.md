@@ -119,6 +119,33 @@ d. **Lint & type-check before done** — Run `pnpm lint` and `pnpm type-check` (
 
 ---
 
+## API Conventions
+
+### Paginated list response shape
+
+Every endpoint that returns a list **must** use this exact envelope — no drift across tasks:
+
+```jsonc
+{
+  "data": [ /* array of resource objects */ ],
+  "meta": {
+    "total":      42,   // number — total matching records (before pagination)
+    "page":        1,   // number — current page, 1-based
+    "pageSize":   20,   // number — items per page (matches the ?pageSize query param)
+    "totalPages":  3    // number — Math.ceil(total / pageSize)
+  }
+}
+```
+
+**Rules:**
+- Top-level keys are always `data` and `meta` — never flatten `meta` to the root.
+- `meta.pageSize` mirrors the `?pageSize` query param (default 20, max 100).
+- `meta.page` mirrors the `?page` query param (default 1, min 1).
+- All four `meta` fields are always present, even when `total` is 0.
+- This shape applies to: books, loans, reservations, fines, admin user lists, audit logs — every paginated resource in Tasks 4–14.
+
+---
+
 ## Known Schema Drift
 
 **`reservations_user_book_pending_uidx`** — partial unique index on `reservations ("userId", "bookId") WHERE status = 'PENDING'`. Prevents a user from holding more than one active reservation per book. Added manually to `prisma/migrations/20260512071641_init/migration.sql` because Prisma's schema DSL cannot express `WHERE` clauses on indexes. `prisma migrate dev` will warn about drift on future schema changes; this is expected and safe to ignore. `prisma migrate deploy` (used in CI/production) is unaffected.
