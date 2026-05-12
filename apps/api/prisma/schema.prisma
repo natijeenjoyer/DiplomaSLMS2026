@@ -1,0 +1,234 @@
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["postgresqlExtensions"]
+}
+
+datasource db {
+  provider   = "postgresql"
+  url        = env("DATABASE_URL")
+  extensions = [pgvector(map: "vector")]
+}
+
+// ─── Enums ────────────────────────────────────────────────────────────────────
+
+enum Role {
+  STUDENT
+  LIBRARIAN
+  ADMIN
+}
+
+enum LoanStatus {
+  ACTIVE
+  RETURNED
+  OVERDUE
+}
+
+enum ReservationStatus {
+  PENDING
+  READY
+  CANCELLED
+  EXPIRED
+}
+
+enum FineStatus {
+  PENDING
+  PAID
+  WAIVED
+}
+
+enum ChatRole {
+  USER
+  ASSISTANT
+  SYSTEM
+}
+
+enum FeedbackRating {
+  UP
+  DOWN
+}
+
+// ─── Models ───────────────────────────────────────────────────────────────────
+
+model User {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  passwordHash String
+  fullName     String
+  role         Role      @default(STUDENT)
+  language     String    @default("en")
+  theme        String    @default("system")
+  isActive     Boolean   @default(true)
+  failedLogins Int       @default(0)
+  lockedUntil  DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  loans        Loan[]
+  reservations Reservation[]
+  fines        Fine[]
+  chatSessions ChatSession[]
+  auditLogs    AuditLog[]    @relation("AuditActor")
+
+  @@index([email])
+  @@map("users")
+}
+
+model Category {
+  id       String     @id @default(cuid())
+  nameKk   String
+  nameRu   String
+  nameEn   String @unique
+  parentId String?
+  parent   Category?  @relation("CategoryTree", fields: [parentId], references: [id])
+  children Category[] @relation("CategoryTree")
+  books    Book[]
+
+  @@map("categories")
+}
+
+model Book {
+  id              String                       @id @default(cuid())
+  isbn            String                       @unique
+  title           String
+  authors         String[]
+  publisher       String?
+  year            Int?
+  language        String                       @default("en")
+  categoryId      String
+  tags            String[]
+  coverUrl        String?
+  description     String?
+  totalCopies     Int                          @default(1)
+  availableCopies Int                          @default(1)
+  location        String?
+  embedding       Unsupported("vector(1536)")?
+  createdAt       DateTime                     @default(now())
+  updatedAt       DateTime                     @updatedAt
+
+  category     Category      @relation(fields: [categoryId], references: [id])
+  loans        Loan[]
+  reservations Reservation[]
+
+  @@index([isbn])
+  @@index([categoryId])
+  @@index([language])
+  @@index([availableCopies])
+  @@map("books")
+}
+
+model Loan {
+  id           String     @id @default(cuid())
+  userId       String
+  bookId       String
+  checkedOutAt DateTime   @default(now())
+  dueAt        DateTime
+  returnedAt   DateTime?
+  renewedCount Int        @default(0)
+  status       LoanStatus @default(ACTIVE)
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+
+  user  User   @relation(fields: [userId], references: [id], onDelete: Restrict)
+  book  Book   @relation(fields: [bookId], references: [id], onDelete: Restrict)
+  fines Fine[]
+
+  @@index([userId])
+  @@index([bookId])
+  @@index([status])
+  @@index([dueAt])
+  @@map("loans")
+}
+
+model Reservation {
+  id        String            @id @default(cuid())
+  userId    String
+  bookId    String
+  status    ReservationStatus @default(PENDING)
+  createdAt DateTime          @default(now())
+  updatedAt DateTime          @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Restrict)
+  book Book @relation(fields: [bookId], references: [id], onDelete: Restrict)
+
+  // Partial unique index (PENDING only) is added via raw SQL in the migration.
+  // See: prisma/migrations/…_init/migration.sql
+  @@index([userId])
+  @@index([bookId])
+  @@index([status])
+  @@map("reservations")
+}
+
+model Fine {
+  id        String     @id @default(cuid())
+  loanId    String
+  userId    String
+  amount    Float
+  currency  String     @default("KZT")
+  paidAt    DateTime?
+  status    FineStatus @default(PENDING)
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+
+  loan Loan @relation(fields: [loanId], references: [id], onDelete: Restrict)
+  user User @relation(fields: [userId], references: [id], onDelete: Restrict)
+
+  @@index([userId])
+  @@index([loanId])
+  @@index([status])
+  @@map("fines")
+}
+
+model ChatSession {
+  id        String   @id @default(cuid())
+  userId    String
+  language  String   @default("en")
+  startedAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user     User          @relation(fields: [userId], references: [id])
+  messages ChatMessage[]
+
+  @@index([userId])
+  @@map("chat_sessions")
+}
+
+model ChatMessage {
+  id        String          @id @default(cuid())
+  sessionId String
+  role      ChatRole
+  content   String
+  tokens    Int?
+  feedback  FeedbackRating?
+  createdAt DateTime        @default(now())
+
+  session ChatSession @relation(fields: [sessionId], references: [id])
+
+  @@index([sessionId])
+  @@index([createdAt])
+  @@map("chat_messages")
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  actorId   String?
+  action    String
+  entity    String
+  entityId  String
+  payload   Json?
+  createdAt DateTime @default(now())
+
+  actor User? @relation("AuditActor", fields: [actorId], references: [id])
+
+  @@index([actorId])
+  @@index([entity, entityId])
+  @@index([createdAt])
+  @@map("audit_logs")
+}
+
+model Setting {
+  key       String   @id
+  value     Json
+  updatedAt DateTime @updatedAt
+
+  @@map("settings")
+}
