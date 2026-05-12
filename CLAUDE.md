@@ -129,4 +129,5 @@ d. **Lint & type-check before done** — Run `pnpm lint` and `pnpm type-check` (
 
 **Task 1 — ✅ complete**
 **Task 2 — ✅ complete**
-**Task 3 — not started**
+**Task 3 — ✅ complete**
+**Task 4 — not started**
