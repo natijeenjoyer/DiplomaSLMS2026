@@ -160,4 +160,4 @@ Every endpoint that returns a list **must** use this exact envelope — no drift
 **Task 2 — ✅ complete**
 **Task 3 — ✅ complete**
 **Task 4 — ✅ complete** (Catalog API)
-**Task 5 — next** (Loans, Reservations, Fines)
+**Task 5 — in progress** (Loans, Reservations, Fines)

@@ -49,7 +49,11 @@ const makeJwt = () => ({
   verifyAsync: jest.fn(),
 });
 
-const makeEmail = () => ({ sendPasswordReset: jest.fn() });
+const makeEmail = () => ({
+  sendPasswordReset: jest.fn(),
+  sendReservationReady: jest.fn(),
+  sendLoanReminder: jest.fn(),
+});
 
 const makeService = (
   overrides: Partial<{

@@ -334,16 +334,22 @@ async function main() {
 
   // ── Default settings ──────────────────────────────────────────────────────
   const defaults = [
-    { key: 'loan_period_days',     value: 14 },
-    { key: 'max_active_loans',     value: 5 },
-    { key: 'fine_rate_per_day',    value: 50 },
-    { key: 'fine_currency',        value: 'KZT' },
-    { key: 'max_renewals',         value: 1 },
-    { key: 'lockout_attempts',     value: 5 },
-    { key: 'lockout_minutes',      value: 15 },
-    { key: 'chat_rate_limit_hour', value: 30 },
-    { key: 'enabled_languages',    value: ['kk', 'ru', 'en'] },
+    { key: 'loan_period_days',          value: 14 },
+    { key: 'max_books_per_user',        value: 5 },
+    { key: 'fine_rate_per_day_kzt',     value: 50 },
+    { key: 'fine_currency',             value: 'KZT' },
+    { key: 'max_renewals',              value: 1 },
+    { key: 'reservation_ready_ttl_hours', value: 48 },
+    { key: 'lockout_attempts',          value: 5 },
+    { key: 'lockout_minutes',           value: 15 },
+    { key: 'chat_rate_limit_hour',      value: 30 },
+    { key: 'enabled_languages',         value: ['kk', 'ru', 'en'] },
   ];
+
+  // Delete old key names that were renamed (idempotent — no-op if already gone)
+  await prisma.setting.deleteMany({
+    where: { key: { in: ['max_active_loans', 'fine_rate_per_day'] } },
+  });
 
   for (const s of defaults) {
     await prisma.setting.upsert({
@@ -353,7 +359,7 @@ async function main() {
     });
   }
 
-  console.warn('Seed complete: 1 admin, 5 categories, 20 books, 9 settings.');
+  console.warn('Seed complete: 1 admin, 5 categories, 20 books, 10 settings.');
 }
 
 main()

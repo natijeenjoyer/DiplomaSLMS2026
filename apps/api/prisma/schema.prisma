@@ -47,6 +47,12 @@ enum FeedbackRating {
   DOWN
 }
 
+enum ReminderStage {
+  DUE_SOON
+  DUE_TODAY
+  OVERDUE
+}
+
 // ─── Models ───────────────────────────────────────────────────────────────────
 
 model User {
@@ -117,16 +123,18 @@ model Book {
 }
 
 model Loan {
-  id           String     @id @default(cuid())
-  userId       String
-  bookId       String
-  checkedOutAt DateTime   @default(now())
-  dueAt        DateTime
-  returnedAt   DateTime?
-  renewedCount Int        @default(0)
-  status       LoanStatus @default(ACTIVE)
-  createdAt    DateTime   @default(now())
-  updatedAt    DateTime   @updatedAt
+  id              String         @id @default(cuid())
+  userId          String
+  bookId          String
+  checkedOutAt    DateTime       @default(now())
+  dueAt           DateTime
+  returnedAt      DateTime?
+  renewedCount    Int            @default(0)
+  status          LoanStatus     @default(ACTIVE)
+  reminderSentAt  DateTime?
+  reminderStage   ReminderStage?
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
 
   user  User   @relation(fields: [userId], references: [id], onDelete: Restrict)
   book  Book   @relation(fields: [bookId], references: [id], onDelete: Restrict)
@@ -144,6 +152,7 @@ model Reservation {
   userId    String
   bookId    String
   status    ReservationStatus @default(PENDING)
+  readyAt   DateTime?
   createdAt DateTime          @default(now())
   updatedAt DateTime          @updatedAt
 
