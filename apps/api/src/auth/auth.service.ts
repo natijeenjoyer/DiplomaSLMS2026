@@ -195,6 +195,15 @@ export class AuthService {
     this.email.sendPasswordReset(user.email, token);
   }
 
+  // ── Admin: generate reset token (no email sent) ───────────────────────────
+
+  async generateResetToken(userId: string): Promise<string> {
+    const token = crypto.randomBytes(32).toString('hex');
+    const hash = crypto.createHash('sha256').update(token).digest('hex');
+    await this.redis.setex(`pw_reset:${hash}`, this.resetTtlSec, userId);
+    return token;
+  }
+
   // ── Reset password ─────────────────────────────────────────────────────────
 
   async resetPassword(dto: ResetPasswordDto) {

@@ -1,7 +1,9 @@
 import { Module } from '@nestjs/common';
-import { APP_GUARD } from '@nestjs/core';
+import { APP_GUARD, APP_INTERCEPTOR } from '@nestjs/core';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
+import { AdminModule } from './admin/admin.module';
+import { AuditInterceptor } from './admin/interceptors/audit.interceptor';
 import { AuthModule } from './auth/auth.module';
 import { BooksModule } from './books/books.module';
 import { EmailModule } from './email/email.module';
@@ -29,12 +31,14 @@ import { RedisModule } from './redis/redis.module';
     ReservationsModule,
     FinesModule,
     JobsModule,
+    AdminModule,
   ],
   controllers: [AppController],
   providers: [
     AppService,
     { provide: APP_GUARD, useClass: JwtAuthGuard },
     { provide: APP_GUARD, useClass: RolesGuard },
+    { provide: APP_INTERCEPTOR, useClass: AuditInterceptor },
   ],
 })
 export class AppModule {}
