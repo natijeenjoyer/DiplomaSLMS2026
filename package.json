@@ -12,6 +12,7 @@
     "build": "pnpm -r build",
     "lint": "pnpm -r lint",
     "type-check": "pnpm -r type-check",
+    "verify": "pnpm -r type-check && pnpm -r lint && pnpm -r test",
     "prepare": "husky"
   },
   "devDependencies": {
