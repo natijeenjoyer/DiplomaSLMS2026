@@ -9,6 +9,7 @@ import enHome from '../locales/en/home.json';
 import enReader from '../locales/en/reader.json';
 import enAdmin from '../locales/en/admin.json';
 import enLibrarian from '../locales/en/librarian.json';
+import enChat from '../locales/en/chat.json';
 import kkAuth from '../locales/kk/auth.json';
 import kkCatalog from '../locales/kk/catalog.json';
 import kkCommon from '../locales/kk/common.json';
@@ -16,6 +17,7 @@ import kkHome from '../locales/kk/home.json';
 import kkReader from '../locales/kk/reader.json';
 import kkAdmin from '../locales/kk/admin.json';
 import kkLibrarian from '../locales/kk/librarian.json';
+import kkChat from '../locales/kk/chat.json';
 import ruAuth from '../locales/ru/auth.json';
 import ruCatalog from '../locales/ru/catalog.json';
 import ruCommon from '../locales/ru/common.json';
@@ -23,6 +25,7 @@ import ruHome from '../locales/ru/home.json';
 import ruReader from '../locales/ru/reader.json';
 import ruAdmin from '../locales/ru/admin.json';
 import ruLibrarian from '../locales/ru/librarian.json';
+import ruChat from '../locales/ru/chat.json';
 
 // Custom detector: reads from the Zustand persist format for slms-lang
 const zustandDetector = {
@@ -47,9 +50,9 @@ detector.addDetector(zustandDetector);
 
 const options: InitOptions = {
   resources: {
-    en: { common: enCommon, home: enHome, auth: enAuth, catalog: enCatalog, reader: enReader, admin: enAdmin, librarian: enLibrarian },
-    ru: { common: ruCommon, home: ruHome, auth: ruAuth, catalog: ruCatalog, reader: ruReader, admin: ruAdmin, librarian: ruLibrarian },
-    kk: { common: kkCommon, home: kkHome, auth: kkAuth, catalog: kkCatalog, reader: kkReader, admin: kkAdmin, librarian: kkLibrarian },
+    en: { common: enCommon, home: enHome, auth: enAuth, catalog: enCatalog, reader: enReader, admin: enAdmin, librarian: enLibrarian, chat: enChat },
+    ru: { common: ruCommon, home: ruHome, auth: ruAuth, catalog: ruCatalog, reader: ruReader, admin: ruAdmin, librarian: ruLibrarian, chat: ruChat },
+    kk: { common: kkCommon, home: kkHome, auth: kkAuth, catalog: kkCatalog, reader: kkReader, admin: kkAdmin, librarian: kkLibrarian, chat: kkChat },
   },
   fallbackLng: 'en',
   supportedLngs: ['en', 'ru', 'kk'],

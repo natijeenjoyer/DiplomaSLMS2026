@@ -2,6 +2,7 @@ import { BookOpen, Menu, X } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, NavLink, Outlet } from 'react-router-dom';
+import { ChatWidget } from '@/components/ChatWidget';
 import { LanguageSwitcher } from '@/components/LanguageSwitcher';
 import { ThemeToggle } from '@/components/ThemeToggle';
 import { UserMenu } from '@/components/UserMenu';
@@ -135,6 +136,8 @@ export function AppShell() {
       <main className="flex-1">
         <Outlet />
       </main>
+
+      <ChatWidget />
 
       {/* Footer */}
       <footer className="border-t border-border bg-card">

@@ -1,0 +1,36 @@
+{
+  "trigger": "Chat with library assistant",
+  "header": {
+    "title": "Library Assistant",
+    "online": "Online",
+    "close": "Close chat"
+  },
+  "input": {
+    "placeholder": "Ask me anything about the library…",
+    "send": "Send"
+  },
+  "quickReplies": {
+    "findBook": "Find a book",
+    "myLoans": "My loans",
+    "rules": "Library rules",
+    "fines": "How do fines work?"
+  },
+  "findBookPrompt": "What book are you looking for? Type a title, author, or keyword and I'll search the catalog.",
+  "faqRules": "**Loan rules:**\n- Borrow up to **{{max}} books** at once\n- Standard loan period: **{{days}} days**\n- One renewal per book (not if someone has reserved it)\n\n**Library hours:**\nMonday – Friday: 9:00 – 18:00\nSaturday: 10:00 – 15:00\nClosed Sundays and public holidays",
+  "welcome": "Hi! I'm your library assistant. I can help you **find books**, check **loan rules**, or look up your **current loans and fines**. What would you like to know?",
+  "fallback": "I'm not sure I understood that. Here's what I can help with:\n- **Find a book** — just tell me what you're looking for\n- **Loan rules** — periods, renewals, max books\n- **Fines** — rates and how to pay\n- **My loans / My fines** — your current activity",
+  "searchResults": "Here are the books I found:",
+  "searchNoResults": "I couldn't find any books matching **{{query}}**. Try a different title or author.",
+  "searchError": "Sorry, I couldn't reach the catalog right now. Try again in a moment.",
+  "faqFines": "Overdue books are charged **{{rate}} KZT per day** after the due date. Fines are shown in your **My Library → Fines** page and can be paid at the library desk.",
+  "faqLoans": "You can borrow up to **{{max}} books** at once. The standard loan period is **{{days}} days**. You can renew a book once — unless someone else has reserved it.",
+  "faqHours": "The library is open **Monday – Friday, 9:00 – 18:00** and **Saturday, 10:00 – 15:00**. Closed on Sundays and public holidays.",
+  "myLoansResult": "You currently have **{{count}} book(s)** on loan:",
+  "myLoansEmpty": "You have no active loans right now.",
+  "myFinesResult": "You have **{{count}} unpaid fine(s)** totalling **{{total}} KZT**:",
+  "myFinesEmpty": "You have no outstanding fines. Great!",
+  "loginRequired": "You need to **sign in** to see your loans and fines.",
+  "loginLink": "Sign in",
+  "error": "Something went wrong. Please try again.",
+  "typing": "Typing…"
+}

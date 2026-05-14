@@ -166,4 +166,6 @@ Every endpoint that returns a list **must** use this exact envelope — no drift
 **Task 8 — ✅ complete** (Internationalization KZ / RU / EN)
 **Task 9 — ✅ complete** (Auth pages & protected routes)
 **Task 10 — ✅ complete** (Catalog UI)
-**Task 11 — in progress** (Reader/Admin/Librarian dashboards — 11a ✅ reader, 11b ✅ admin, 11c ✅ librarian)
+**Task 11 — ✅ complete** (Reader/Admin/Librarian dashboards)
+**Task 12 — intentionally deferred** (Real RAG backend — post-predefense; clean swap point isolated in src/lib/assistant.ts → getResponse())
+**Task 13 — ✅ complete** (Rule-based AI assistant widget — intent detection over live catalog + loans/fines; upgrade path: swap getResponse() only)
