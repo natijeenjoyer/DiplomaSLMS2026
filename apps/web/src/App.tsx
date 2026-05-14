@@ -6,6 +6,10 @@ import { RoleRoute } from '@/components/RoleRoute';
 import { useSessionRestore } from '@/hooks/useSessionRestore';
 import { AppShell } from '@/layouts/AppShell';
 import { AdminDashboard } from '@/routes/admin/AdminDashboard';
+import { AdminUsersPage } from '@/routes/admin/AdminUsersPage';
+import { AdminSettingsPage } from '@/routes/admin/AdminSettingsPage';
+import { AdminAuditPage } from '@/routes/admin/AdminAuditPage';
+import { AdminLayout } from '@/layouts/AdminLayout';
 import { ReaderLayout } from '@/layouts/ReaderLayout';
 import { ForgotPasswordPage } from '@/routes/auth/ForgotPasswordPage';
 import { LoginPage } from '@/routes/auth/LoginPage';
@@ -60,7 +64,12 @@ export function App() {
 
           {/* Admin */}
           <Route element={<RoleRoute roles={['ADMIN']} />}>
-            <Route path="/admin" element={<AdminDashboard />} />
+            <Route element={<AdminLayout />}>
+              <Route path="/admin" element={<AdminDashboard />} />
+              <Route path="/admin/users" element={<AdminUsersPage />} />
+              <Route path="/admin/settings" element={<AdminSettingsPage />} />
+              <Route path="/admin/audit" element={<AdminAuditPage />} />
+            </Route>
           </Route>
 
           <Route path="*" element={<Navigate to="/" replace />} />

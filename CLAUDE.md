@@ -166,4 +166,4 @@ Every endpoint that returns a list **must** use this exact envelope — no drift
 **Task 8 — ✅ complete** (Internationalization KZ / RU / EN)
 **Task 9 — ✅ complete** (Auth pages & protected routes)
 **Task 10 — ✅ complete** (Catalog UI)
-**Task 11 — in progress** (Reader/Admin dashboards)
+**Task 11 — in progress** (Reader/Admin dashboards — 11a ✅ reader done, 11b admin current)

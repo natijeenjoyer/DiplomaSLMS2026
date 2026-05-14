@@ -1,0 +1,80 @@
+{
+  "nav": {
+    "overview": "Overview",
+    "users": "Users",
+    "settings": "Settings",
+    "audit": "Audit Log"
+  },
+  "stats": {
+    "totalBooks": "Total Books",
+    "totalUsers": "Total Users",
+    "activeLoans": "Active Loans",
+    "overdueLoans": "Overdue",
+    "totalReservations": "Pending Reservations"
+  },
+  "chart": {
+    "title": "Daily Checkouts (last 30 days)",
+    "yAxis": "Checkouts",
+    "noData": "No checkout data for this period."
+  },
+  "topCategories": {
+    "title": "Top Categories",
+    "loans": "loans"
+  },
+  "users": {
+    "title": "User Management",
+    "search": "Search by name or email…",
+    "allRoles": "All roles",
+    "allStatus": "All statuses",
+    "active": "Active",
+    "inactive": "Inactive",
+    "activate": "Activate",
+    "deactivate": "Deactivate",
+    "activateSuccess": "User activated.",
+    "deactivateSuccess": "User deactivated.",
+    "toggleError": "Could not update user status.",
+    "empty": "No users match your filters.",
+    "columns": {
+      "name": "Name",
+      "email": "Email",
+      "role": "Role",
+      "status": "Status",
+      "joined": "Joined",
+      "actions": ""
+    },
+    "roles": {
+      "STUDENT": "Student",
+      "LIBRARIAN": "Librarian",
+      "ADMIN": "Admin"
+    }
+  },
+  "settings": {
+    "title": "Library Settings",
+    "save": "Save changes",
+    "saveSuccess": "Settings saved.",
+    "saveError": "Could not save settings.",
+    "fields": {
+      "loan_period_days": "Loan period (days)",
+      "max_books_per_user": "Max books per user",
+      "max_renewals": "Max renewals per loan",
+      "fine_rate_per_day_kzt": "Fine rate per day (KZT)",
+      "reservation_ready_ttl_hours": "Reservation ready TTL (hours)"
+    }
+  },
+  "audit": {
+    "title": "Audit Log",
+    "allEntities": "All entities",
+    "empty": "No audit log entries.",
+    "columns": {
+      "actor": "Actor",
+      "action": "Action",
+      "entity": "Entity",
+      "entityId": "Entity ID",
+      "timestamp": "Timestamp"
+    }
+  },
+  "table": {
+    "previous": "Previous",
+    "next": "Next"
+  }
+}
