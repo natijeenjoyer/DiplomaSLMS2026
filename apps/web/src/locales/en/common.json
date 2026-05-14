@@ -1,7 +1,10 @@
 {
   "nav": {
     "home": "Home",
-    "catalog": "Catalog"
+    "catalog": "Catalog",
+    "myLibrary": "My Library",
+    "librarian": "Librarian",
+    "admin": "Admin"
   },
   "footer": {
     "tagline": "SLMS — Smart Library Management System",

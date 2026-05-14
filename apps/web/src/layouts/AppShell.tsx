@@ -7,14 +7,24 @@ import { ThemeToggle } from '@/components/ThemeToggle';
 import { UserMenu } from '@/components/UserMenu';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
+import { useAuthStore } from '@/stores/auth.store';
 
 export function AppShell() {
   const { t } = useTranslation('common');
   const [mobileOpen, setMobileOpen] = useState(false);
+  const user = useAuthStore((s) => s.user);
 
   const NAV_LINKS: Array<{ to: string; label: string; end?: boolean }> = [
     { to: '/', label: t('nav.home'), end: true },
     { to: '/catalog', label: t('nav.catalog') },
+  ];
+
+  const ROLE_LINKS: Array<{ to: string; label: string }> = [
+    ...(user ? [{ to: '/me', label: t('nav.myLibrary') }] : []),
+    ...(user?.role === 'LIBRARIAN' || user?.role === 'ADMIN'
+      ? [{ to: '/librarian', label: t('nav.librarian') }]
+      : []),
+    ...(user?.role === 'ADMIN' ? [{ to: '/admin', label: t('nav.admin') }] : []),
   ];
 
   return (
@@ -92,6 +102,28 @@ export function AppShell() {
                 {label}
               </NavLink>
             ))}
+            {ROLE_LINKS.length > 0 && (
+              <>
+                <div className="my-1 h-px bg-border" />
+                {ROLE_LINKS.map(({ to, label }) => (
+                  <NavLink
+                    key={to}
+                    to={to}
+                    onClick={() => setMobileOpen(false)}
+                    className={({ isActive }) =>
+                      cn(
+                        'rounded-lg px-3 py-2 text-sm font-medium transition-colors',
+                        isActive
+                          ? 'bg-muted text-fg'
+                          : 'text-muted-fg hover:bg-muted hover:text-fg',
+                      )
+                    }
+                  >
+                    {label}
+                  </NavLink>
+                ))}
+              </>
+            )}
             <div className="pt-2 border-t border-border">
               <UserMenu />
             </div>

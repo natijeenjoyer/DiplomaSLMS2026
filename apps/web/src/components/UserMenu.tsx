@@ -1,6 +1,6 @@
 import * as AvatarPrimitive from '@radix-ui/react-avatar';
 import * as DropdownMenu from '@radix-ui/react-dropdown-menu';
-import { LogOut, Settings, User } from 'lucide-react';
+import { BookOpen, LogOut, Settings, Shield, User } from 'lucide-react';
 import { type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useNavigate } from 'react-router-dom';
@@ -108,7 +108,14 @@ export function UserMenu() {
             <p className="text-muted-fg text-xs truncate">{user.email}</p>
           </div>
           <DropdownMenu.Separator className="my-1 h-px bg-border" />
-          <MenuItem icon={User} label={t('actions.myAccount')} onSelect={() => navigate('/me')} />
+          <MenuItem icon={User} label={t('nav.myLibrary')} onSelect={() => navigate('/me')} />
+          {(user.role === 'LIBRARIAN' || user.role === 'ADMIN') && (
+            <MenuItem icon={BookOpen} label={t('nav.librarian')} onSelect={() => navigate('/librarian')} />
+          )}
+          {user.role === 'ADMIN' && (
+            <MenuItem icon={Shield} label={t('nav.admin')} onSelect={() => navigate('/admin')} />
+          )}
+          <DropdownMenu.Separator className="my-1 h-px bg-border" />
           <MenuItem icon={Settings} label={t('actions.settings')} onSelect={() => navigate('/me')} />
           <DropdownMenu.Separator className="my-1 h-px bg-border" />
           <MenuItem
