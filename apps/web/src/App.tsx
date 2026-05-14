@@ -6,6 +6,7 @@ import { RoleRoute } from '@/components/RoleRoute';
 import { useSessionRestore } from '@/hooks/useSessionRestore';
 import { AppShell } from '@/layouts/AppShell';
 import { AdminDashboard } from '@/routes/admin/AdminDashboard';
+import { ReaderLayout } from '@/layouts/ReaderLayout';
 import { ForgotPasswordPage } from '@/routes/auth/ForgotPasswordPage';
 import { LoginPage } from '@/routes/auth/LoginPage';
 import { RegisterPage } from '@/routes/auth/RegisterPage';
@@ -43,11 +44,13 @@ export function App() {
 
           {/* Reader — requires auth */}
           <Route element={<ProtectedRoute />}>
-            <Route path="/me" element={<MePage />} />
-            <Route path="/me/loans" element={<MyLoansPage />} />
-            <Route path="/me/history" element={<MyHistoryPage />} />
-            <Route path="/me/reservations" element={<MyReservationsPage />} />
-            <Route path="/me/fines" element={<MyFinesPage />} />
+            <Route element={<ReaderLayout />}>
+              <Route path="/me" element={<MePage />} />
+              <Route path="/me/loans" element={<MyLoansPage />} />
+              <Route path="/me/history" element={<MyHistoryPage />} />
+              <Route path="/me/reservations" element={<MyReservationsPage />} />
+              <Route path="/me/fines" element={<MyFinesPage />} />
+            </Route>
           </Route>
 
           {/* Librarian */}

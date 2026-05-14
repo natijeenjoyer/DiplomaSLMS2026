@@ -1,0 +1,100 @@
+{
+  "nav": {
+    "profile": "Profile",
+    "loans": "My Loans",
+    "history": "History",
+    "reservations": "Reservations",
+    "fines": "Fines"
+  },
+  "profile": {
+    "title": "My Profile",
+    "fullName": "Full name",
+    "email": "Email",
+    "role": "Role",
+    "memberSince": "Member since",
+    "preferences": "Preferences",
+    "theme": "Theme",
+    "language": "Language",
+    "roles": {
+      "STUDENT": "Student",
+      "LIBRARIAN": "Librarian",
+      "ADMIN": "Administrator"
+    },
+    "themes": {
+      "light": "Light",
+      "dark": "Dark",
+      "system": "System"
+    }
+  },
+  "loans": {
+    "title": "My Loans",
+    "empty": "You have no active loans.",
+    "renew": "Renew",
+    "renewSuccess": "Loan renewed successfully.",
+    "renewError": "Could not renew loan. Please try again.",
+    "renewBlocked": "Renewal blocked — a reservation is waiting for this copy.",
+    "columns": {
+      "book": "Book",
+      "checkedOut": "Checked out",
+      "due": "Due date",
+      "status": "Status",
+      "renews": "Renewals",
+      "actions": ""
+    },
+    "status": {
+      "ACTIVE": "Active",
+      "OVERDUE": "Overdue",
+      "RETURNED": "Returned"
+    }
+  },
+  "history": {
+    "title": "Loan History",
+    "empty": "You have no past loans.",
+    "columns": {
+      "book": "Book",
+      "checkedOut": "Checked out",
+      "returned": "Returned",
+      "status": "Status"
+    }
+  },
+  "reservations": {
+    "title": "My Reservations",
+    "empty": "You have no active reservations.",
+    "cancel": "Cancel",
+    "cancelSuccess": "Reservation cancelled.",
+    "cancelError": "Could not cancel reservation. Please try again.",
+    "columns": {
+      "book": "Book",
+      "position": "Queue position",
+      "status": "Status",
+      "date": "Reserved on",
+      "actions": ""
+    },
+    "status": {
+      "PENDING": "Waiting",
+      "READY": "Ready for pickup",
+      "FULFILLED": "Fulfilled",
+      "CANCELLED": "Cancelled"
+    }
+  },
+  "fines": {
+    "title": "My Fines",
+    "empty": "You have no fines.",
+    "columns": {
+      "book": "Book",
+      "amount": "Amount",
+      "status": "Status",
+      "dueDate": "Was due",
+      "createdAt": "Issued"
+    },
+    "status": {
+      "PENDING": "Unpaid",
+      "PAID": "Paid",
+      "WAIVED": "Waived"
+    }
+  },
+  "table": {
+    "previous": "Previous",
+    "next": "Next"
+  }
+}
