@@ -75,6 +75,7 @@ afterAll(async () => {
         in: [
           'admin_int_student@test.com',
           'admin_int_librarian@test.com',
+          'admin_int_librarian_ro@test.com',
           'admin_int_audit_target@test.com',
         ],
       },
@@ -87,9 +88,22 @@ afterAll(async () => {
 
 describe('Role enforcement — admin endpoints', () => {
   let studentToken: string;
+  let librarianToken: string;
 
   beforeAll(async () => {
     studentToken = await registerStudent('admin_int_student@test.com');
+
+    const adminToken = await getAdminToken();
+    await request(app.getHttpServer())
+      .post('/api/admin/users')
+      .set('Authorization', `Bearer ${adminToken}`)
+      .send({
+        email: 'admin_int_librarian_ro@test.com',
+        password: 'Librarian12!',
+        fullName: 'Role Test Librarian',
+        role: 'LIBRARIAN',
+      });
+    librarianToken = await login('admin_int_librarian_ro@test.com', 'Librarian12!');
   });
 
   it('GET /api/admin/stats returns 403 for STUDENT', async () => {
@@ -103,6 +117,20 @@ describe('Role enforcement — admin endpoints', () => {
     await request(app.getHttpServer())
       .get('/api/admin/users')
       .set('Authorization', `Bearer ${studentToken}`)
+      .expect(403);
+  });
+
+  it('GET /api/admin/users returns 200 for LIBRARIAN', async () => {
+    await request(app.getHttpServer())
+      .get('/api/admin/users')
+      .set('Authorization', `Bearer ${librarianToken}`)
+      .expect(200);
+  });
+
+  it('GET /api/admin/stats returns 403 for LIBRARIAN', async () => {
+    await request(app.getHttpServer())
+      .get('/api/admin/stats')
+      .set('Authorization', `Bearer ${librarianToken}`)
       .expect(403);
   });
 });

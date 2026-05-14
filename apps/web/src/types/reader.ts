@@ -7,6 +7,12 @@ export interface LoanBook {
 
 export type LoanStatus = 'ACTIVE' | 'OVERDUE' | 'RETURNED';
 
+export interface LoanUser {
+  id: string;
+  email: string;
+  fullName: string;
+}
+
 export interface Loan {
   id: string;
   userId: string;
@@ -18,6 +24,7 @@ export interface Loan {
   status: LoanStatus;
   createdAt: string;
   book: LoanBook;
+  user?: LoanUser;
 }
 
 export type ReservationStatus = 'PENDING' | 'READY' | 'FULFILLED' | 'CANCELLED';

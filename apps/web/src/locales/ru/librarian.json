@@ -1,0 +1,60 @@
+{
+  "nav": {
+    "overview": "Обзор",
+    "checkout": "Выдача",
+    "returns": "Возврат",
+    "readers": "Читатели"
+  },
+  "overview": {
+    "title": "Панель библиотекаря",
+    "activeLoans": "Активные выдачи",
+    "overdueLoans": "Просроченные",
+    "pendingReservations": "Ожидающие брони",
+    "recentOverdue": "Последние просроченные"
+  },
+  "checkout": {
+    "title": "Выдача книги",
+    "findReader": "Найти читателя",
+    "emailLabel": "Email читателя",
+    "emailPlaceholder": "reader@university.edu",
+    "searchReader": "Найти",
+    "readerFound": "Читатель найден",
+    "noReaderFound": "Читатель с таким email не найден",
+    "findBook": "Найти книгу",
+    "bookQuery": "Название или ISBN",
+    "bookQueryPlaceholder": "Поиск книг...",
+    "searchBook": "Найти книги",
+    "selectBook": "Выберите книгу",
+    "noBooksFound": "Книги не найдены",
+    "notAvailable": "Нет в наличии",
+    "submit": "Выдать",
+    "success": "Книга успешно выдана",
+    "error": "Ошибка при выдаче"
+  },
+  "returns": {
+    "title": "Приём возвратов",
+    "borrower": "Заёмщик",
+    "book": "Книга",
+    "dueDate": "Срок возврата",
+    "status": "Статус",
+    "returnAction": "Вернуть",
+    "success": "Книга успешно возвращена",
+    "error": "Ошибка при возврате",
+    "empty": "Нет активных выдач"
+  },
+  "readers": {
+    "title": "Читатели",
+    "name": "Имя",
+    "email": "Email",
+    "role": "Роль",
+    "status": "Статус",
+    "active": "Активен",
+    "inactive": "Заблокирован",
+    "empty": "Читатели не найдены"
+  },
+  "status": {
+    "ACTIVE": "Активна",
+    "OVERDUE": "Просрочена",
+    "RETURNED": "Возвращена"
+  }
+}

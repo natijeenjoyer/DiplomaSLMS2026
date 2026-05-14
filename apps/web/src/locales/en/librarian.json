@@ -1,0 +1,60 @@
+{
+  "nav": {
+    "overview": "Overview",
+    "checkout": "Check Out",
+    "returns": "Returns",
+    "readers": "Readers"
+  },
+  "overview": {
+    "title": "Librarian Dashboard",
+    "activeLoans": "Active Loans",
+    "overdueLoans": "Overdue Loans",
+    "pendingReservations": "Pending Reservations",
+    "recentOverdue": "Recent Overdue Loans"
+  },
+  "checkout": {
+    "title": "Check Out Book",
+    "findReader": "Find Reader",
+    "emailLabel": "Reader Email",
+    "emailPlaceholder": "reader@university.edu",
+    "searchReader": "Search Reader",
+    "readerFound": "Reader found",
+    "noReaderFound": "No reader found with that email",
+    "findBook": "Find Book",
+    "bookQuery": "Book title or ISBN",
+    "bookQueryPlaceholder": "Search books...",
+    "searchBook": "Search Books",
+    "selectBook": "Select a book",
+    "noBooksFound": "No books found",
+    "notAvailable": "Not available",
+    "submit": "Check Out",
+    "success": "Book checked out successfully",
+    "error": "Checkout failed"
+  },
+  "returns": {
+    "title": "Process Returns",
+    "borrower": "Borrower",
+    "book": "Book",
+    "dueDate": "Due Date",
+    "status": "Status",
+    "returnAction": "Return",
+    "success": "Book returned successfully",
+    "error": "Return failed",
+    "empty": "No active loans to display"
+  },
+  "readers": {
+    "title": "Readers",
+    "name": "Name",
+    "email": "Email",
+    "role": "Role",
+    "status": "Status",
+    "active": "Active",
+    "inactive": "Inactive",
+    "empty": "No readers found"
+  },
+  "status": {
+    "ACTIVE": "Active",
+    "OVERDUE": "Overdue",
+    "RETURNED": "Returned"
+  }
+}

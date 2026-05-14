@@ -10,6 +10,7 @@ import { AdminUsersPage } from '@/routes/admin/AdminUsersPage';
 import { AdminSettingsPage } from '@/routes/admin/AdminSettingsPage';
 import { AdminAuditPage } from '@/routes/admin/AdminAuditPage';
 import { AdminLayout } from '@/layouts/AdminLayout';
+import { LibrarianLayout } from '@/layouts/LibrarianLayout';
 import { ReaderLayout } from '@/layouts/ReaderLayout';
 import { ForgotPasswordPage } from '@/routes/auth/ForgotPasswordPage';
 import { LoginPage } from '@/routes/auth/LoginPage';
@@ -19,6 +20,9 @@ import { BookDetailPage } from '@/routes/BookDetailPage';
 import { CatalogPage } from '@/routes/CatalogPage';
 import { HomePage } from '@/routes/HomePage';
 import { LibrarianDashboard } from '@/routes/librarian/LibrarianDashboard';
+import { CheckoutPage } from '@/routes/librarian/CheckoutPage';
+import { ReturnsPage } from '@/routes/librarian/ReturnsPage';
+import { ReadersPage } from '@/routes/librarian/ReadersPage';
 import { MyFinesPage } from '@/routes/reader/MyFinesPage';
 import { MyHistoryPage } from '@/routes/reader/MyHistoryPage';
 import { MyLoansPage } from '@/routes/reader/MyLoansPage';
@@ -59,7 +63,12 @@ export function App() {
 
           {/* Librarian */}
           <Route element={<RoleRoute roles={['LIBRARIAN', 'ADMIN']} />}>
-            <Route path="/librarian" element={<LibrarianDashboard />} />
+            <Route element={<LibrarianLayout />}>
+              <Route path="/librarian" element={<LibrarianDashboard />} />
+              <Route path="/librarian/checkout" element={<CheckoutPage />} />
+              <Route path="/librarian/returns" element={<ReturnsPage />} />
+              <Route path="/librarian/readers" element={<ReadersPage />} />
+            </Route>
           </Route>
 
           {/* Admin */}

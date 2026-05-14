@@ -45,6 +45,7 @@ export class AdminController {
   // ── Users ──────────────────────────────────────────────────────────────────
 
   @Get('users')
+  @Roles(Role.LIBRARIAN, Role.ADMIN)
   listUsers(@Query() query: ListAdminUsersQueryDto) {
     return this.adminUsers.findAll(query);
   }

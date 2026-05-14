@@ -1,0 +1,60 @@
+{
+  "nav": {
+    "overview": "Шолу",
+    "checkout": "Беру",
+    "returns": "Қайтару",
+    "readers": "Оқырмандар"
+  },
+  "overview": {
+    "title": "Кітапханашы панелі",
+    "activeLoans": "Белсенді берулер",
+    "overdueLoans": "Мерзімі өткен",
+    "pendingReservations": "Күтудегі брондар",
+    "recentOverdue": "Соңғы мерзімі өткен"
+  },
+  "checkout": {
+    "title": "Кітап беру",
+    "findReader": "Оқырманды табу",
+    "emailLabel": "Оқырман Email",
+    "emailPlaceholder": "reader@university.edu",
+    "searchReader": "Іздеу",
+    "readerFound": "Оқырман табылды",
+    "noReaderFound": "Бұл email-мен оқырман табылмады",
+    "findBook": "Кітапты табу",
+    "bookQuery": "Атауы немесе ISBN",
+    "bookQueryPlaceholder": "Кітаптарды іздеу...",
+    "searchBook": "Кітаптарды іздеу",
+    "selectBook": "Кітапты таңдаңыз",
+    "noBooksFound": "Кітаптар табылмады",
+    "notAvailable": "Қолжетімді емес",
+    "submit": "Беру",
+    "success": "Кітап сәтті берілді",
+    "error": "Беру кезінде қате"
+  },
+  "returns": {
+    "title": "Қайтарымдарды қабылдау",
+    "borrower": "Алушы",
+    "book": "Кітап",
+    "dueDate": "Қайтару мерзімі",
+    "status": "Мәртебе",
+    "returnAction": "Қайтару",
+    "success": "Кітап сәтті қайтарылды",
+    "error": "Қайтару кезінде қате",
+    "empty": "Белсенді берулер жоқ"
+  },
+  "readers": {
+    "title": "Оқырмандар",
+    "name": "Аты",
+    "email": "Email",
+    "role": "Рөл",
+    "status": "Мәртебе",
+    "active": "Белсенді",
+    "inactive": "Бұғатталған",
+    "empty": "Оқырмандар табылмады"
+  },
+  "status": {
+    "ACTIVE": "Белсенді",
+    "OVERDUE": "Мерзімі өткен",
+    "RETURNED": "Қайтарылған"
+  }
+}
