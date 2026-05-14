@@ -1,5 +1,6 @@
 import { BookOpen, Menu, X } from 'lucide-react';
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Link, NavLink, Outlet } from 'react-router-dom';
 import { LanguageSwitcher } from '@/components/LanguageSwitcher';
 import { ThemeToggle } from '@/components/ThemeToggle';
@@ -7,13 +8,14 @@ import { UserMenu } from '@/components/UserMenu';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
-const NAV_LINKS: Array<{ to: string; label: string; end?: boolean }> = [
-  { to: '/', label: 'Home', end: true },
-  { to: '/catalog', label: 'Catalog' },
-];
-
 export function AppShell() {
+  const { t } = useTranslation('common');
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  const NAV_LINKS: Array<{ to: string; label: string; end?: boolean }> = [
+    { to: '/', label: t('nav.home'), end: true },
+    { to: '/catalog', label: t('nav.catalog') },
+  ];
 
   return (
     <div className="min-h-screen flex flex-col bg-bg">
@@ -61,7 +63,7 @@ export function AppShell() {
                 size="icon"
                 className="md:hidden"
                 onClick={() => setMobileOpen((o) => !o)}
-                aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+                aria-label={mobileOpen ? t('aria.closeMenu') : t('aria.openMenu')}
               >
                 {mobileOpen ? <X size={18} /> : <Menu size={18} />}
               </Button>
@@ -108,9 +110,9 @@ export function AppShell() {
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
             <div className="flex items-center gap-2 text-sm text-muted-fg">
               <BookOpen size={16} className="text-primary" />
-              <span>SLMS — Smart Library Management System</span>
+              <span>{t('footer.tagline')}</span>
             </div>
-            <p className="text-xs text-muted-fg">© 2026 All rights reserved.</p>
+            <p className="text-xs text-muted-fg">{t('footer.copyright')}</p>
           </div>
         </div>
       </footer>

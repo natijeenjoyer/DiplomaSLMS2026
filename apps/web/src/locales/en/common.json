@@ -1,0 +1,26 @@
+{
+  "nav": {
+    "home": "Home",
+    "catalog": "Catalog"
+  },
+  "footer": {
+    "tagline": "SLMS — Smart Library Management System",
+    "copyright": "© 2026 All rights reserved."
+  },
+  "actions": {
+    "signIn": "Sign in",
+    "register": "Register",
+    "search": "Search",
+    "browseCatalog": "Browse Catalog",
+    "createAccount": "Create account →",
+    "createYourAccount": "Create your account",
+    "myAccount": "My Account",
+    "settings": "Settings",
+    "signOut": "Sign out"
+  },
+  "aria": {
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "userMenu": "User menu"
+  }
+}

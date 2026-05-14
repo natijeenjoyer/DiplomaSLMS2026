@@ -1,0 +1,26 @@
+{
+  "nav": {
+    "home": "Главная",
+    "catalog": "Каталог"
+  },
+  "footer": {
+    "tagline": "СУМБ — Смарт Университетская Медиатека",
+    "copyright": "© 2026 Все права защищены."
+  },
+  "actions": {
+    "signIn": "Войти",
+    "register": "Регистрация",
+    "search": "Поиск",
+    "browseCatalog": "Обзор каталога",
+    "createAccount": "Создать аккаунт →",
+    "createYourAccount": "Создать аккаунт",
+    "myAccount": "Мой аккаунт",
+    "settings": "Настройки",
+    "signOut": "Выйти"
+  },
+  "aria": {
+    "openMenu": "Открыть меню",
+    "closeMenu": "Закрыть меню",
+    "userMenu": "Меню пользователя"
+  }
+}

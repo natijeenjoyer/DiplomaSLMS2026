@@ -2,6 +2,7 @@ import * as AvatarPrimitive from '@radix-ui/react-avatar';
 import * as DropdownMenu from '@radix-ui/react-dropdown-menu';
 import { LogOut, Settings, User } from 'lucide-react';
 import { type ReactNode } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Link, useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
@@ -48,7 +49,6 @@ function MenuItem({
   );
 }
 
-// Needed to satisfy React's children type requirement
 function MenuContent({ children }: { children: ReactNode }) {
   return (
     <DropdownMenu.Content
@@ -64,15 +64,16 @@ function MenuContent({ children }: { children: ReactNode }) {
 export function UserMenu() {
   const { user, clearAuth } = useAuthStore();
   const navigate = useNavigate();
+  const { t } = useTranslation('common');
 
   if (!user) {
     return (
       <div className="flex items-center gap-2">
         <Button variant="ghost" size="sm" asChild>
-          <Link to="/login">Sign in</Link>
+          <Link to="/login">{t('actions.signIn')}</Link>
         </Button>
         <Button size="sm" asChild>
-          <Link to="/register">Register</Link>
+          <Link to="/register">{t('actions.register')}</Link>
         </Button>
       </div>
     );
@@ -83,7 +84,7 @@ export function UserMenu() {
       <DropdownMenu.Trigger asChild>
         <button
           className="rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ring-offset-bg"
-          aria-label="User menu"
+          aria-label={t('aria.userMenu')}
         >
           <UserAvatar name={user.fullName} />
         </button>
@@ -95,12 +96,12 @@ export function UserMenu() {
             <p className="text-muted-fg text-xs truncate">{user.email}</p>
           </div>
           <DropdownMenu.Separator className="my-1 h-px bg-border" />
-          <MenuItem icon={User} label="My Account" onSelect={() => navigate('/me')} />
-          <MenuItem icon={Settings} label="Settings" onSelect={() => navigate('/me')} />
+          <MenuItem icon={User} label={t('actions.myAccount')} onSelect={() => navigate('/me')} />
+          <MenuItem icon={Settings} label={t('actions.settings')} onSelect={() => navigate('/me')} />
           <DropdownMenu.Separator className="my-1 h-px bg-border" />
           <MenuItem
             icon={LogOut}
-            label="Sign out"
+            label={t('actions.signOut')}
             onSelect={() => {
               clearAuth();
               navigate('/');

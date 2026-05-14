@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 
-export type Language = 'en' | 'kz' | 'ru';
+export type Language = 'en' | 'kk' | 'ru';
 
 interface LanguageState {
   lang: Language;

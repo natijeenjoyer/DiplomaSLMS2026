@@ -1,13 +1,21 @@
 import * as DropdownMenu from '@radix-ui/react-dropdown-menu';
 import { ChevronDown } from 'lucide-react';
+import i18n from '@/lib/i18n';
 import { cn } from '@/lib/utils';
 import { useLanguageStore, type Language } from '@/stores/language.store';
 
-const LABELS: Record<Language, string> = { en: 'EN', kz: 'ҚАЗ', ru: 'РУС' };
-const LANGS: Language[] = ['en', 'kz', 'ru'];
+const LABELS: Record<Language, string> = { en: 'EN', kk: 'ҚАЗ', ru: 'РУС' };
+const LANGS: Language[] = ['en', 'kk', 'ru'];
 
 export function LanguageSwitcher() {
   const { lang, setLang } = useLanguageStore();
+
+  function handleSelect(l: Language) {
+    setLang(l);
+    void i18n.changeLanguage(l);
+    // document.documentElement.lang is kept in sync by App.tsx's useEffect on i18n.language
+  }
+
   return (
     <DropdownMenu.Root>
       <DropdownMenu.Trigger asChild>
@@ -25,7 +33,7 @@ export function LanguageSwitcher() {
           {LANGS.map((l) => (
             <DropdownMenu.Item
               key={l}
-              onSelect={() => setLang(l)}
+              onSelect={() => handleSelect(l)}
               className={cn(
                 'cursor-pointer rounded-lg px-3 py-2 text-sm outline-none hover:bg-muted',
                 l === lang && 'font-semibold text-primary',

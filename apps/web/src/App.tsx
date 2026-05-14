@@ -1,3 +1,5 @@
+import { useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { ProtectedRoute } from '@/components/ProtectedRoute';
 import { RoleRoute } from '@/components/RoleRoute';
@@ -18,6 +20,13 @@ import { MyReservationsPage } from '@/routes/reader/MyReservationsPage';
 import { MePage } from '@/routes/reader/MePage';
 
 export function App() {
+  const { i18n } = useTranslation();
+
+  // Keep <html lang> in sync with the active i18n language
+  useEffect(() => {
+    document.documentElement.lang = i18n.language;
+  }, [i18n.language]);
+
   return (
     <BrowserRouter>
       <Routes>

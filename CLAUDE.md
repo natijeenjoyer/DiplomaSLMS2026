@@ -162,4 +162,5 @@ Every endpoint that returns a list **must** use this exact envelope — no drift
 **Task 4 — ✅ complete** (Catalog API)
 **Task 5 — ✅ complete** (Loans, Reservations, Fines)
 **Task 6 — ✅ complete** (Admin module & audit log)
-**Task 7 — in progress** (Frontend shell, routing, theming)
+**Task 7 — ✅ complete** (Frontend shell, routing, theming)
+**Task 8 — in progress** (Internationalization KZ / RU / EN)

@@ -1,0 +1,26 @@
+{
+  "nav": {
+    "home": "Басты бет",
+    "catalog": "Каталог"
+  },
+  "footer": {
+    "tagline": "ААKЖ — Ақылды Академиялық Кітапхана Жүйесі",
+    "copyright": "© 2026 Барлық құқықтар қорғалған."
+  },
+  "actions": {
+    "signIn": "Кіру",
+    "register": "Тіркелу",
+    "search": "Іздеу",
+    "browseCatalog": "Каталогты шолу",
+    "createAccount": "Тіркелу →",
+    "createYourAccount": "Тіркелу",
+    "myAccount": "Менің аккаунтым",
+    "settings": "Параметрлер",
+    "signOut": "Шығу"
+  },
+  "aria": {
+    "openMenu": "Мәзірді ашу",
+    "closeMenu": "Мәзірді жабу",
+    "userMenu": "Пайдаланушы мәзірі"
+  }
+}

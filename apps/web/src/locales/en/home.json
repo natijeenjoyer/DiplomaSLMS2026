@@ -1,0 +1,34 @@
+{
+  "badge": "University Library Portal",
+  "hero": {
+    "title": "Your University Library,",
+    "titleHighlight": "Reimagined",
+    "subtitle": "Search, reserve, and manage your library loans in one place. Available in Kazakh, Russian, and English.",
+    "searchPlaceholder": "Search by title, author, or ISBN…"
+  },
+  "stats": {
+    "books": { "value": "12,000+", "label": "Books in Catalog" },
+    "categories": { "value": "42", "label": "Categories" },
+    "members": { "value": "3,500+", "label": "Active Members" }
+  },
+  "features": {
+    "title": "Everything you need",
+    "subtitle": "A modern library experience, built for students and faculty.",
+    "smartSearch": {
+      "title": "Smart Search",
+      "desc": "Find any book in seconds with full-text search across titles, authors, and ISBNs."
+    },
+    "reserve": {
+      "title": "Reserve Online",
+      "desc": "Place a hold on any book and get notified when it is ready for pickup."
+    },
+    "track": {
+      "title": "Track Your Loans",
+      "desc": "View due dates, renew loans, and manage your reading history from anywhere."
+    }
+  },
+  "cta": {
+    "title": "Ready to get started?",
+    "subtitle": "Create a free account and start accessing your university library today."
+  }
+}
