@@ -1,4 +1,61 @@
 {
   "title": "Каталог",
-  "subtitle": "Просматривайте и ищите все доступные книги."
+  "subtitle": "Просматривайте и ищите все доступные книги.",
+  "search": {
+    "placeholder": "Поиск по названию, автору или ISBN…",
+    "filters": "Фильтры"
+  },
+  "filters": {
+    "language": "Язык",
+    "allLanguages": "Все языки",
+    "category": "Категория",
+    "allCategories": "Все категории",
+    "availableOnly": "Только доступные",
+    "clearAll": "Сбросить всё"
+  },
+  "sort": {
+    "label": "Сортировка",
+    "newest": "Новейшие",
+    "title": "Название А–Я",
+    "year": "Год"
+  },
+  "results": {
+    "count_one": "{{count}} книга",
+    "count_few": "{{count}} книги",
+    "count_many": "{{count}} книг",
+    "count_other": "{{count}} книг",
+    "empty": "Книги по вашим фильтрам не найдены.",
+    "clearFilters": "Сбросить фильтры"
+  },
+  "pagination": {
+    "previous": "Назад",
+    "next": "Вперёд",
+    "pageOf": "Страница {{page}} из {{total}}"
+  },
+  "book": {
+    "available": "Доступна",
+    "unavailable": "Недоступна",
+    "copies": "{{available}} из {{total}} экземпляров доступно",
+    "reserve": "Зарезервировать",
+    "reserveSuccess": "Бронь оформлена!",
+    "reserveError": "Не удалось зарезервировать. Попробуйте ещё раз.",
+    "alreadyReserved": "У вас уже есть активная бронь на эту книгу.",
+    "borrowAtDesk": "Книга доступна — возьмите её на стойке библиотеки.",
+    "signInToReserve": "Войдите, чтобы зарезервировать",
+    "noDescription": "Описание отсутствует.",
+    "publisher": "Издатель",
+    "year": "Год",
+    "language": "Язык",
+    "isbn": "ISBN",
+    "category": "Категория",
+    "authors": "Авторы",
+    "location": "Расположение",
+    "notFound": "Книга не найдена.",
+    "backToCatalog": "Вернуться в каталог"
+  },
+  "languages": {
+    "en": "Английский",
+    "ru": "Русский",
+    "kk": "Казахский"
+  }
 }

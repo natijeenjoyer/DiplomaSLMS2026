@@ -1,4 +1,59 @@
 {
   "title": "Catalog",
-  "subtitle": "Browse and search all available books."
+  "subtitle": "Browse and search all available books.",
+  "search": {
+    "placeholder": "Search by title, author, or ISBN…",
+    "filters": "Filters"
+  },
+  "filters": {
+    "language": "Language",
+    "allLanguages": "All languages",
+    "category": "Category",
+    "allCategories": "All categories",
+    "availableOnly": "Available only",
+    "clearAll": "Clear all"
+  },
+  "sort": {
+    "label": "Sort by",
+    "newest": "Newest",
+    "title": "Title A–Z",
+    "year": "Year"
+  },
+  "results": {
+    "count_one": "{{count}} book",
+    "count_other": "{{count}} books",
+    "empty": "No books match your filters.",
+    "clearFilters": "Clear filters"
+  },
+  "pagination": {
+    "previous": "Previous",
+    "next": "Next",
+    "pageOf": "Page {{page}} of {{total}}"
+  },
+  "book": {
+    "available": "Available",
+    "unavailable": "Unavailable",
+    "copies": "{{available}} of {{total}} copies available",
+    "reserve": "Reserve",
+    "reserveSuccess": "Reservation placed!",
+    "reserveError": "Could not reserve. Please try again.",
+    "alreadyReserved": "You already have an active reservation for this book.",
+    "borrowAtDesk": "This book is available — borrow it at the library desk.",
+    "signInToReserve": "Sign in to reserve",
+    "noDescription": "No description available.",
+    "publisher": "Publisher",
+    "year": "Year",
+    "language": "Language",
+    "isbn": "ISBN",
+    "category": "Category",
+    "authors": "Authors",
+    "location": "Location",
+    "notFound": "Book not found.",
+    "backToCatalog": "Back to catalog"
+  },
+  "languages": {
+    "en": "English",
+    "ru": "Russian",
+    "kk": "Kazakh"
+  }
 }

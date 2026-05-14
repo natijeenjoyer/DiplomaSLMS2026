@@ -38,7 +38,7 @@ export class BooksService {
   // ── List / search ──────────────────────────────────────────────────────────
 
   async findAll(query: ListBooksQueryDto) {
-    const { q, categoryId, language, available, page = 1, pageSize = 20 } = query;
+    const { q, categoryId, language, available, page = 1, pageSize = 20, sort = 'newest' } = query;
     const skip = (page - 1) * pageSize;
 
     const where: Prisma.BookWhereInput = {};
@@ -58,7 +58,7 @@ export class BooksService {
         .join(' & ');
 
       if (!tsQuery) {
-        return this.paginatedFindMany(where, skip, pageSize);
+        return this.paginatedFindMany(where, skip, pageSize, sort);
       }
 
       type IdRow = { id: string };
@@ -100,15 +100,27 @@ export class BooksService {
       };
     }
 
-    return this.paginatedFindMany(where, skip, pageSize);
+    return this.paginatedFindMany(where, skip, pageSize, sort);
   }
 
-  private async paginatedFindMany(where: Prisma.BookWhereInput, skip: number, pageSize: number) {
+  private async paginatedFindMany(
+    where: Prisma.BookWhereInput,
+    skip: number,
+    pageSize: number,
+    sort: 'newest' | 'title' | 'year' = 'newest',
+  ) {
+    const orderBy: Prisma.BookOrderByWithRelationInput =
+      sort === 'title'
+        ? { title: 'asc' }
+        : sort === 'year'
+          ? { year: 'desc' }
+          : { createdAt: 'desc' };
+
     const [data, total] = await Promise.all([
       this.prisma.book.findMany({
         where,
         select: BOOK_SELECT,
-        orderBy: { createdAt: 'desc' },
+        orderBy,
         skip,
         take: pageSize,
       }),

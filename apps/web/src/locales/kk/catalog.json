@@ -1,4 +1,59 @@
 {
   "title": "Каталог",
-  "subtitle": "Барлық қолжетімді кітаптарды шолыңыз және іздеңіз."
+  "subtitle": "Барлық қолжетімді кітаптарды шолыңыз және іздеңіз.",
+  "search": {
+    "placeholder": "Атауы, авторы немесе ISBN бойынша іздеу…",
+    "filters": "Сүзгілер"
+  },
+  "filters": {
+    "language": "Тіл",
+    "allLanguages": "Барлық тілдер",
+    "category": "Санат",
+    "allCategories": "Барлық санаттар",
+    "availableOnly": "Тек қолжетімдер",
+    "clearAll": "Барлығын тазалау"
+  },
+  "sort": {
+    "label": "Сұрыптау",
+    "newest": "Жаңалары",
+    "title": "Атауы А–Я",
+    "year": "Жыл"
+  },
+  "results": {
+    "count_one": "{{count}} кітап",
+    "count_other": "{{count}} кітап",
+    "empty": "Сүзгілеріңізге сәйкес кітаптар табылмады.",
+    "clearFilters": "Сүзгілерді тазалау"
+  },
+  "pagination": {
+    "previous": "Артқа",
+    "next": "Алға",
+    "pageOf": "{{page}}/{{total}} бет"
+  },
+  "book": {
+    "available": "Қолжетімді",
+    "unavailable": "Қолжетімсіз",
+    "copies": "{{total}} данадан {{available}} қолжетімді",
+    "reserve": "Брондау",
+    "reserveSuccess": "Брон сәтті орналастырылды!",
+    "reserveError": "Брондау мүмкін болмады. Қайта көріңіз.",
+    "alreadyReserved": "Бұл кітапқа белсенді брон бар.",
+    "borrowAtDesk": "Кітап қолжетімді — кітапханада алыңыз.",
+    "signInToReserve": "Брондау үшін кіріңіз",
+    "noDescription": "Сипаттама жоқ.",
+    "publisher": "Баспа",
+    "year": "Жыл",
+    "language": "Тіл",
+    "isbn": "ISBN",
+    "category": "Санат",
+    "authors": "Авторлар",
+    "location": "Орналасуы",
+    "notFound": "Кітап табылмады.",
+    "backToCatalog": "Каталогқа оралу"
+  },
+  "languages": {
+    "en": "Ағылшын",
+    "ru": "Орыс",
+    "kk": "Қазақ"
+  }
 }

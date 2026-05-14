@@ -1,5 +1,5 @@
 import { Transform } from 'class-transformer';
-import { IsBoolean, IsInt, IsOptional, IsString, Max, Min } from 'class-validator';
+import { IsBoolean, IsIn, IsInt, IsOptional, IsString, Max, Min } from 'class-validator';
 
 export class ListBooksQueryDto {
   @IsOptional()
@@ -35,4 +35,9 @@ export class ListBooksQueryDto {
   @Min(1)
   @Max(100)
   pageSize?: number = 20;
+
+  @IsOptional()
+  @IsString()
+  @IsIn(['newest', 'title', 'year'])
+  sort?: 'newest' | 'title' | 'year' = 'newest';
 }

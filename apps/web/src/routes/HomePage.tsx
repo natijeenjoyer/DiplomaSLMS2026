@@ -1,6 +1,7 @@
 import { BookOpen, Library, Search, Users } from 'lucide-react';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -8,6 +9,8 @@ import { Input } from '@/components/ui/input';
 export function HomePage() {
   const { t } = useTranslation('home');
   const { t: tc } = useTranslation('common');
+  const navigate = useNavigate();
+  const [heroSearch, setHeroSearch] = useState('');
 
   const STATS = [
     { icon: BookOpen, value: t('stats.books.value'), label: t('stats.books.label') },
@@ -47,7 +50,14 @@ export function HomePage() {
             </p>
 
             {/* Search bar */}
-            <div className="mt-10 flex gap-3 max-w-xl">
+            <form
+              className="mt-10 flex gap-3 max-w-xl"
+              onSubmit={(e) => {
+                e.preventDefault();
+                const q = heroSearch.trim();
+                navigate(q ? `/catalog?q=${encodeURIComponent(q)}` : '/catalog');
+              }}
+            >
               <div className="relative flex-1">
                 <Search
                   size={17}
@@ -56,15 +66,18 @@ export function HomePage() {
                 <Input
                   className="pl-10 h-12 rounded-xl bg-white/10 border-white/20 text-white placeholder:text-blue-200/50 focus-visible:ring-white/40 focus-visible:ring-offset-0"
                   placeholder={t('hero.searchPlaceholder')}
+                  value={heroSearch}
+                  onChange={(e) => setHeroSearch(e.target.value)}
                 />
               </div>
               <Button
+                type="submit"
                 size="lg"
                 className="rounded-xl shrink-0 bg-white text-[hsl(221,83%,35%)] hover:bg-white/90 font-semibold shadow-md"
               >
                 {tc('actions.search')}
               </Button>
-            </div>
+            </form>
 
             {/* CTAs */}
             <div className="mt-6 flex flex-wrap items-center gap-3">
