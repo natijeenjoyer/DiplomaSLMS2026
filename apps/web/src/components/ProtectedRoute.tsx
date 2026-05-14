@@ -4,8 +4,11 @@ import { useAuthStore } from '@/stores/auth.store';
 export function ProtectedRoute() {
   const accessToken = useAuthStore((s) => s.accessToken);
   const location = useLocation();
+
   if (!accessToken) {
-    return <Navigate to="/login" state={{ from: location }} replace />;
+    const redirect = encodeURIComponent(location.pathname + location.search);
+    return <Navigate to={`/login?redirect=${redirect}`} replace />;
   }
+
   return <Outlet />;
 }

@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { ProtectedRoute } from '@/components/ProtectedRoute';
 import { RoleRoute } from '@/components/RoleRoute';
+import { useSessionRestore } from '@/hooks/useSessionRestore';
 import { AppShell } from '@/layouts/AppShell';
 import { AdminDashboard } from '@/routes/admin/AdminDashboard';
 import { ForgotPasswordPage } from '@/routes/auth/ForgotPasswordPage';
@@ -21,8 +22,8 @@ import { MePage } from '@/routes/reader/MePage';
 
 export function App() {
   const { i18n } = useTranslation();
+  useSessionRestore();
 
-  // Keep <html lang> in sync with the active i18n language
   useEffect(() => {
     document.documentElement.lang = i18n.language;
   }, [i18n.language]);
@@ -59,7 +60,6 @@ export function App() {
             <Route path="/admin" element={<AdminDashboard />} />
           </Route>
 
-          {/* Fallback */}
           <Route path="*" element={<Navigate to="/" replace />} />
         </Route>
       </Routes>

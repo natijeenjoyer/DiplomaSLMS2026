@@ -4,7 +4,9 @@ import { LogOut, Settings, User } from 'lucide-react';
 import { type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useNavigate } from 'react-router-dom';
+import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
+import { api } from '@/lib/api';
 import { cn } from '@/lib/utils';
 import { useAuthStore } from '@/stores/auth.store';
 
@@ -66,6 +68,16 @@ export function UserMenu() {
   const navigate = useNavigate();
   const { t } = useTranslation('common');
 
+  async function handleLogout() {
+    try {
+      await api.post('/api/auth/logout', {}, { withCredentials: true });
+    } catch {
+      // Always clear locally, even if the server call fails
+    }
+    clearAuth();
+    navigate('/');
+  }
+
   if (!user) {
     return (
       <div className="flex items-center gap-2">
@@ -103,8 +115,7 @@ export function UserMenu() {
             icon={LogOut}
             label={t('actions.signOut')}
             onSelect={() => {
-              clearAuth();
-              navigate('/');
+              handleLogout().catch(() => toast.error('Logout failed'));
             }}
             className="text-red-600 hover:text-red-600"
           />

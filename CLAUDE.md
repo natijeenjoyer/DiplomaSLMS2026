@@ -163,4 +163,5 @@ Every endpoint that returns a list **must** use this exact envelope — no drift
 **Task 5 — ✅ complete** (Loans, Reservations, Fines)
 **Task 6 — ✅ complete** (Admin module & audit log)
 **Task 7 — ✅ complete** (Frontend shell, routing, theming)
-**Task 8 — in progress** (Internationalization KZ / RU / EN)
+**Task 8 — ✅ complete** (Internationalization KZ / RU / EN)
+**Task 9 — in progress** (Auth pages & protected routes)
