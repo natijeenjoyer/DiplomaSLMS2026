@@ -77,9 +77,11 @@ export class ReservationsService {
   // ── List (my) ──────────────────────────────────────────────────────────────
 
   async findMine(userId: string, query: ListReservationsQueryDto) {
-    const { page = 1, pageSize = 20 } = query;
+    const { bookId, status, page = 1, pageSize = 20 } = query;
     const skip = (page - 1) * pageSize;
     const where: Prisma.ReservationWhereInput = { userId };
+    if (bookId) where.bookId = bookId;
+    if (status) where.status = status;
 
     const [items, total] = await Promise.all([
       this.prisma.reservation.findMany({

@@ -21,6 +21,7 @@ export class ReservationsController {
   constructor(private readonly reservations: ReservationsService) {}
 
   @Post()
+  @Roles(Role.STUDENT)
   create(@Body() dto: CreateReservationDto, @CurrentUser() user: AuthUser) {
     return this.reservations.create(dto, user);
   }

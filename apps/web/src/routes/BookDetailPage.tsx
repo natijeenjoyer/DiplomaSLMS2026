@@ -1,4 +1,4 @@
-import { useMutation, useQuery } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import axios from 'axios';
 import { ArrowLeft, BookOpen } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/button';
 import { api } from '@/lib/api';
 import { useAuthStore } from '@/stores/auth.store';
 import type { Book } from '@/types/book';
+import type { PaginatedResponse, Reservation } from '@/types/reader';
 
 function categoryName(cat: Book['category'], lang: string) {
   if (lang === 'kk') return cat.nameKk;
@@ -35,6 +36,7 @@ export function BookDetailPage() {
   const { t, i18n } = useTranslation('catalog');
   const navigate = useNavigate();
   const user = useAuthStore((s) => s.user);
+  const qc = useQueryClient();
 
   const { data: book, isLoading, isError } = useQuery({
     queryKey: ['book', id],
@@ -49,12 +51,29 @@ export function BookDetailPage() {
     },
   });
 
+  const { data: myReservation } = useQuery({
+    queryKey: ['reservations', 'me', { bookId: id, status: 'PENDING' }],
+    queryFn: async () => {
+      const { data } = await api.get<PaginatedResponse<Reservation>>('/api/reservations/me', {
+        params: { bookId: id, status: 'PENDING', pageSize: 1 },
+      });
+      return data.data[0] ?? null;
+    },
+    enabled: !!id && !!user && user.role === 'STUDENT',
+  });
+
   const reserveMutation = useMutation({
     mutationFn: async () => {
-      await api.post('/api/reservations', { bookId: id });
+      const { data } = await api.post<Reservation>('/api/reservations', { bookId: id });
+      return data;
     },
-    onSuccess: () => {
-      toast.success(t('book.reserveSuccess'));
+    onSuccess: (data) => {
+      if (typeof data.position === 'number') {
+        toast.success(t('book.reserveSuccessWithPosition', { position: data.position }));
+      } else {
+        toast.success(t('book.reserveSuccess'));
+      }
+      void qc.invalidateQueries({ queryKey: ['reservations', 'me'] });
     },
     onError: (err) => {
       if (axios.isAxiosError(err) && err.response?.status === 409) {
@@ -157,6 +176,16 @@ export function BookDetailPage() {
             ) : available ? (
               <div className="rounded-lg bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 px-4 py-3 text-sm text-green-800 dark:text-green-300">
                 {t('book.borrowAtDesk')}
+              </div>
+            ) : user.role !== 'STUDENT' ? null : myReservation ? (
+              <div className="rounded-lg bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 px-4 py-3 text-sm text-amber-800 dark:text-amber-300 flex flex-wrap items-center gap-3">
+                <span>{t('book.queuePosition', { position: myReservation.position ?? '?' })}</span>
+                <Link
+                  to="/me/reservations"
+                  className="font-medium underline underline-offset-2 hover:no-underline"
+                >
+                  {t('book.viewReservations')}
+                </Link>
               </div>
             ) : (
               <Button
