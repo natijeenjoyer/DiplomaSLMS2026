@@ -46,7 +46,7 @@ export function ResetPasswordPage() {
 
   async function onSubmit(data: FormValues) {
     try {
-      await api.post('/api/auth/reset-password', { token, password: data.password });
+      await api.post('/api/auth/reset-password', { token, newPassword: data.password });
       setDone(true);
       setTimeout(() => navigate('/login'), 3000);
     } catch (err) {

@@ -66,3 +66,18 @@ docs/       — Policy documents (used by AI RAG pipeline)
 ## Environment Variables
 
 See `apps/api/.env.example` and `apps/web/.env.example` for all required variables. Never commit `.env` files.
+
+## Development email
+
+The API ships with a development-only `EmailService` (`apps/api/src/email/email.service.ts`) that does **not** send real email. Instead, every outbound message is printed to the API server log as a clearly delimited block — copy-paste the value out of the terminal to continue the flow.
+
+For the forgot-password flow, submit your email at `/forgot-password`, then look in the terminal running `pnpm dev` (or `pnpm --filter api dev`) for a block of the form:
+
+```
+==== PASSWORD RESET LINK ====
+to:   user@example.com
+link: http://localhost:5173/reset-password?token=…
+=============================
+```
+
+Open the `link` in the browser to complete the reset. Reservation-ready notices and loan reminders use the same pattern (`==== RESERVATION READY ====`, `==== LOAN REMINDER (…) ====`). A real transport (Resend / SMTP / etc.) will be wired into `EmailService` before the June defense; the method signatures are the contract and will not change.
