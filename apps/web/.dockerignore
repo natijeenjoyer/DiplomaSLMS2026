@@ -1,0 +1,19 @@
+# Applies when building with context = apps/web (the standard case).
+
+node_modules
+dist
+*.tsbuildinfo
+
+# Secrets — KEEP .env.example
+.env
+.env.*
+!.env.example
+
+# Local state
+coverage
+.vite
+
+# Editor / OS
+.vscode
+.idea
+.DS_Store

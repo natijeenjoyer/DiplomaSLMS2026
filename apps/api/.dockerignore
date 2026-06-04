@@ -1,0 +1,20 @@
+# Applies when building with context = apps/api (the standard case).
+
+node_modules
+dist
+*.tsbuildinfo
+tsconfig.tsbuildinfo
+tsconfig.build.tsbuildinfo
+
+# Secrets — KEEP .env.example
+.env
+.env.*
+!.env.example
+
+# Local state
+coverage
+
+# Editor / OS
+.vscode
+.idea
+.DS_Store

@@ -1,0 +1,43 @@
+# Defensive root-level .dockerignore. Each app folder has its own .dockerignore
+# that applies when building that app's image; this one applies if someone
+# builds with the repo root as context.
+
+# Dependencies
+**/node_modules
+
+# Build output
+**/dist
+**/build
+
+# Secrets — KEEP .env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# Local state
+**/coverage
+**/.turbo
+**/.next
+**/.vite
+**/.tsbuildinfo
+**/*.tsbuildinfo
+
+# VCS
+.git
+.gitignore
+.gitattributes
+
+# Editor / OS
+.vscode
+.idea
+**/.DS_Store
+.husky
+
+# Local scratch
+bin
+
+# Docker artifacts themselves
+**/Dockerfile
+**/.dockerignore
+docker-compose.yml
+docker-compose.*.yml
