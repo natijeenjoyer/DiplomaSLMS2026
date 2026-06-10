@@ -1,13 +1,10 @@
-# Templated at container start by docker-entrypoint.d/10-render-conf.sh, which
-# runs `envsubst` with a whitelist so only ${PORT} and ${API_PROXY_URL} are
-# substituted (literal Nginx variables like $uri stay intact).
+# Templated at container start by docker-entrypoint.sh, which runs `envsubst`
+# with a whitelist so only ${PORT} is substituted (literal Nginx variables like
+# $uri stay intact).
 #
-# Two modes:
-#   - Default: serve the SPA only. Frontend was built with VITE_API_URL pointing
-#     at the API's public hostname, so calls go direct via CORS.
-#   - Optional /api proxy: set API_PROXY_URL=http://internal-api at container
-#     start. Nginx will then forward /api/* to that origin. This is a defensive
-#     fallback for setups that build without VITE_API_URL.
+# Serves the SPA only. The frontend was built with an absolute VITE_API_URL
+# pointing at the API's public hostname, so API calls go direct via CORS — no
+# Nginx proxy is involved.
 
 server {
     listen ${PORT};
@@ -21,20 +18,6 @@ server {
         try_files $uri =404;
         expires 1y;
         add_header Cache-Control "public, immutable";
-    }
-
-    # Optional API proxy. When API_PROXY_URL is empty the location is a no-op
-    # (404), which is the right behavior since the frontend won't call /api in
-    # that case — it uses the absolute VITE_API_URL it was built with.
-    location /api/ {
-        proxy_pass ${API_PROXY_URL};
-        proxy_http_version 1.1;
-        proxy_set_header Host $host;
-        proxy_set_header X-Real-IP $remote_addr;
-        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-        proxy_set_header X-Forwarded-Proto $scheme;
-        proxy_set_header Upgrade $http_upgrade;
-        proxy_set_header Connection "upgrade";
     }
 
     # SPA fallback — every unknown path serves index.html so React Router can
